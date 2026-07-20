@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia do Ninja — Implantação Técnica do OPNsense</title>
+<meta name="description" content="Guia técnico direto ao ponto para implantar o OPNsense com segurança, performance e configuração profissional.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="14" width="5" height="10" rx="1.5" fill="#2F6BFF"/>
+        <rect x="10.5" y="8" width="5" height="16" rx="1.5" fill="#5B8CFF"/>
+        <rect x="19" y="2" width="5" height="22" rx="1.5" fill="#9DBBFF"/>
+      </svg>
+      Guia do<span>Ninja</span>
+    </div>
+    <nav class="main-nav" id="mainNav">
+      <a href="#home">Início</a>
+      <a href="#solucao">O guia</a>
+      <a href="#contato">Oferta</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#contato" class="btn btn-primary header-cta">Quero o guia</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="glow" style="width:520px; height:520px; top:-120px; right:-160px;"></div>
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-tag fade-up">Guia Técnico de Implantação do OPNsense</div>
+        <h1 class="hero-title fade-up">Configure o OPNsense do jeito certo — sem gastar semanas na tentativa e erro<span>.</span></h1>
+        <p class="hero-subtitle fade-up">Um guia técnico direto ao ponto pra você sair do zero (ou do "quase lá") e ter um firewall OPNsense rodando com segurança, performance e configuração profissional.</p>
+        <div class="hero-actions fade-up">
+          <a href="#contato" class="btn btn-primary">Quero o guia agora</a>
+          <a href="#solucao" class="btn btn-outline">Ver o que tem dentro</a>
+        </div>
+      </div>
+
+      <div class="hero-diagram fade-up">
+        <div class="floating-badge b1"><span class="dot"></span> 6 módulos práticos</div>
+        <div class="floating-badge b2"><span class="dot"></span> Garantia de 7 dias</div>
+
+        <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama esquemático mostrando o OPNsense filtrando tráfego entre a internet e segmentos de rede internos">
+          <path id="pathIn" d="M140,170 L245,170" stroke="rgba(255,255,255,0.14)" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+          <path id="pathLan" d="M385,150 L470,80" stroke="rgba(255,255,255,0.14)" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+          <path id="pathVlan10" d="M385,170 L470,170" stroke="rgba(255,255,255,0.14)" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+          <path id="pathVlan20" d="M385,190 L470,260" stroke="rgba(255,255,255,0.14)" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+
+          <rect x="20" y="145" width="120" height="50" rx="10" fill="#0D1226" stroke="rgba(255,255,255,0.12)"/>
+          <text x="80" y="175" text-anchor="middle" font-family="Sora" font-size="12" fill="#9BA5BD">INTERNET</text>
+
+          <rect x="245" y="130" width="140" height="80" rx="14" fill="#10152A" stroke="#5B8CFF" stroke-width="1.5"/>
+          <text x="315" y="165" text-anchor="middle" font-family="Sora" font-weight="700" font-size="13" fill="#F5F7FB">OPNSENSE</text>
+          <text x="315" y="182" text-anchor="middle" font-family="Sora" font-size="9" letter-spacing="1" fill="#5B8CFF">FIREWALL</text>
+
+          <rect x="470" y="55" width="110" height="46" rx="10" fill="#0D1226" stroke="rgba(255,255,255,0.12)"/>
+          <text x="525" y="83" text-anchor="middle" font-family="Sora" font-size="11" fill="#9BA5BD">LAN</text>
+
+          <rect x="470" y="147" width="110" height="46" rx="10" fill="#0D1226" stroke="rgba(255,255,255,0.12)"/>
+          <text x="525" y="175" text-anchor="middle" font-family="Sora" font-size="11" fill="#9BA5BD">VLAN 10</text>
+
+          <rect x="470" y="237" width="110" height="46" rx="10" fill="#0D1226" stroke="rgba(255,255,255,0.12)"/>
+          <text x="525" y="265" text-anchor="middle" font-family="Sora" font-size="11" fill="#9BA5BD">VLAN 20</text>
+
+          <g class="packets">
+            <circle r="4" fill="#5B8CFF">
+              <animateMotion dur="2.6s" repeatCount="indefinite" begin="0s">
+                <mpath xlink:href="#pathIn"/>
+              </animateMotion>
+            </circle>
+            <circle r="4" fill="#FF5C7A">
+              <animateMotion dur="2.6s" repeatCount="indefinite" begin="1.1s" keyPoints="0;0.85;0.85" keyTimes="0;0.7;1" calcMode="linear">
+                <mpath xlink:href="#pathIn"/>
+              </animateMotion>
+              <animate attributeName="opacity" values="1;1;0" keyTimes="0;0.7;1" dur="2.6s" repeatCount="indefinite" begin="1.1s"/>
+            </circle>
+
+            <circle r="4" fill="#9DBBFF">
+              <animateMotion dur="2.2s" repeatCount="indefinite" begin="1.4s">
+                <mpath xlink:href="#pathLan"/>
+              </animateMotion>
+            </circle>
+            <circle r="4" fill="#9DBBFF">
+              <animateMotion dur="2.2s" repeatCount="indefinite" begin="1.9s">
+                <mpath xlink:href="#pathVlan10"/>
+              </animateMotion>
+            </circle>
+            <circle r="4" fill="#9DBBFF">
+              <animateMotion dur="2.2s" repeatCount="indefinite" begin="2.3s">
+                <mpath xlink:href="#pathVlan20"/>
+              </animateMotion>
+            </circle>
+          </g>
+        </svg>
+        <div class="diagram-caption">tráfego permitido passa · tráfego malicioso é bloqueado</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTORIDADE -->
+  <section class="section" id="autoridade">
+    <div class="container">
+      <div class="autoridade-box fade-up">
+        <div class="avatar">MO</div>
+        <div>
+          <div class="autoridade-name">Marcos Oliveira <span class="editable">[seu nome]</span></div>
+          <p>Depois de <span class="editable">[X anos/projetos]</span> implantando e mantendo infraestrutura de rede — incluindo <span class="editable">[ambientes corporativos, provedores, labs, clientes de TI]</span> — reuni nesse guia exatamente o que funciona na prática com o OPNsense: as configurações que evitam dor de cabeça depois, os erros mais comuns que vejo profissionais cometerem, e o caminho mais rápido entre "instalei" e "está seguro e em produção".</p>
+          <div class="social-row">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="LinkedIn">IN</a>
+            <a href="#" aria-label="YouTube">YT</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEMA -->
+  <section class="section section-alt" id="problema">
+    <div class="container">
+      <div class="eyebrow fade-up">01 — O problema</div>
+      <h2 class="fade-up">Se você já tentou implantar o OPNsense, provavelmente já passou por isso</h2>
+
+      <div class="problema-list">
+        <div class="problema-item fade-up"><span class="tag">[!]</span> Documentação oficial extensa, mas espalhada e difícil de seguir num fluxo lógico</div>
+        <div class="problema-item fade-up"><span class="tag">[!]</span> Tutoriais no YouTube que pulam etapas ou já estão desatualizados</div>
+        <div class="problema-item fade-up"><span class="tag">[!]</span> Configurações feitas "no chute", sem entender o impacto real de cada regra</div>
+        <div class="problema-item fade-up"><span class="tag">[!]</span> Medo de deixar uma brecha de segurança sem saber</div>
+        <div class="problema-item fade-up"><span class="tag">[!]</span> Retrabalho: configurar, testar, quebrar, refazer — e perder tempo que podia estar em outra entrega</div>
+      </div>
+
+      <p class="problema-resolve fade-up">O problema não é falta de informação. É falta de um caminho <strong>direto, testado e organizado</strong>.</p>
+    </div>
+  </section>
+
+  <!-- SOLUÇÃO -->
+  <section class="section" id="solucao">
+    <div class="container">
+      <div class="eyebrow fade-up">02 — O que você recebe</div>
+      <h2 class="fade-up">Seu manual de bolso pra implantar o OPNsense</h2>
+      <p class="fade-up">Cada capítulo funciona como uma regra aplicada — direto ao ponto, sem enrolação:</p>
+
+      <div class="rules">
+        <div class="rule-row fade-up">
+          <span class="rule-id">RULE 01</span>
+          <span class="rule-badge">ALLOW</span>
+          <span class="rule-desc">Instalação e configuração inicial sem gambiarra</span>
+        </div>
+        <div class="rule-row fade-up">
+          <span class="rule-id">RULE 02</span>
+          <span class="rule-badge">ALLOW</span>
+          <span class="rule-desc">Estrutura de regras de firewall que realmente fazem sentido (e não vira bagunça em 3 meses)</span>
+        </div>
+        <div class="rule-row fade-up">
+          <span class="rule-id">RULE 03</span>
+          <span class="rule-badge">ALLOW</span>
+          <span class="rule-desc">Boas práticas de hardening logo na primeira configuração</span>
+        </div>
+        <div class="rule-row fade-up">
+          <span class="rule-id">RULE 04</span>
+          <span class="rule-badge">ALLOW</span>
+          <span class="rule-desc">Organização de interfaces, VLANs e segmentação de rede</span>
+        </div>
+        <div class="rule-row fade-up">
+          <span class="rule-id">RULE 05</span>
+          <span class="rule-badge">ALLOW</span>
+          <span class="rule-desc">Checklist de validação pós-implantação</span>
+        </div>
+        <div class="rule-row fade-up">
+          <span class="rule-id">RULE 06</span>
+          <span class="rule-badge">ALLOW</span>
+          <span class="rule-desc">Erros comuns que geram vulnerabilidade ou instabilidade — e como evitá-los</span>
+        </div>
+      </div>
+      <p class="fade-up" style="margin-top:20px; font-size:0.85rem;"><span class="editable">Ajuste esta lista pro sumário real do seu PDF.</span></p>
+    </div>
+  </section>
+
+  <!-- BÔNUS -->
+  <section class="section section-alt" id="bonus">
+    <div class="container">
+      <div class="eyebrow fade-up">03 — Bônus inclusos</div>
+      <h2 class="fade-up">Ao garantir o guia hoje, você também recebe</h2>
+
+      <div class="bonus-grid">
+        <div class="bonus-card fade-up">
+          <div class="icon">🎁</div>
+          <h3><span class="editable">[Nome do bônus 1]</span></h3>
+          <p>ex. Checklist de hardening pós-instalação, pronto pra aplicar logo depois da configuração inicial.</p>
+        </div>
+        <div class="bonus-card fade-up">
+          <div class="icon">🎁</div>
+          <h3><span class="editable">[Nome do bônus 2]</span></h3>
+          <p>ex. Planilha de configuração de regras de firewall, pra manter tudo documentado e organizado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROVA SOCIAL -->
+  <section class="section" id="prova-social">
+    <div class="container">
+      <div class="eyebrow fade-up">04 — Quem já aplicou</div>
+      <h2 class="fade-up">Prova social</h2>
+      <p class="fade-up">Substitua os cards abaixo pelos seus depoimentos reais assim que tiver os primeiros compradores.</p>
+
+      <div class="testimonial-grid">
+        <div class="testimonial-card fade-up">
+          <div class="stars">★★★★★</div>
+          <p class="editable">[Depoimento real do comprador aqui]</p>
+        </div>
+        <div class="testimonial-card fade-up">
+          <div class="stars">★★★★★</div>
+          <p class="editable">[Depoimento real do comprador aqui]</p>
+        </div>
+        <div class="testimonial-card fade-up">
+          <div class="stars">★★★★★</div>
+          <p class="editable">[Depoimento real do comprador aqui]</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFERTA -->
+  <section class="section section-alt" id="contato">
+    <div class="glow" style="width:420px; height:420px; bottom:-140px; left:-140px;"></div>
+    <div class="container" style="text-align:center;">
+      <div class="eyebrow fade-up" style="justify-content:center;">05 — Oferta</div>
+      <h2 class="fade-up">Guia Técnico de Implantação do OPNsense</h2>
+
+      <div class="offer-card fade-up">
+        <div class="price-old">De R$<span class="editable">[preço cheio]</span></div>
+        <div class="price-new">R$<span class="editable">[preço promo]</span></div>
+        <div class="price-note">à vista ou parcelado no cartão · acesso imediato após a confirmação</div>
+
+        <div class="countdown" id="countdown">
+          <div class="unit"><div class="num" id="cdDays">--</div><div class="label">dias</div></div>
+          <div class="unit"><div class="num" id="cdHours">--</div><div class="label">horas</div></div>
+          <div class="unit"><div class="num" id="cdMins">--</div><div class="label">min</div></div>
+          <div class="unit"><div class="num" id="cdSecs">--</div><div class="label">seg</div></div>
+        </div>
+
+        <a href="#" class="btn btn-primary" style="width:100%;">Quero garantir meu acesso</a>
+
+        <div class="guarantee">
+          <span class="lock">🔒</span> Garantia de 7 dias — reembolso sem burocracia
+        </div>
+      </div>
+      <p class="fade-up" style="margin-top:16px; font-size:0.78rem;"><span class="editable">Atualize a data-deadline no script.js pra refletir o prazo real da sua promoção.</span></p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="eyebrow fade-up">06 — FAQ</div>
+      <h2 class="fade-up">Perguntas frequentes</h2>
+
+      <div class="faq-list" style="margin-top:24px;">
+        <div class="faq-item fade-up">
+          <button class="faq-question">Em que formato recebo o material?<span class="plus">+</span></button>
+          <div class="faq-answer"><p>Um PDF completo, com acesso imediato após a confirmação do pagamento.</p></div>
+        </div>
+        <div class="faq-item fade-up">
+          <button class="faq-question">Preciso ter conhecimento avançado em redes?<span class="plus">+</span></button>
+          <div class="faq-answer"><p class="editable">[Ajuste conforme o nível real do conteúdo — ex.: "escrito pra quem já tem noção básica de redes e quer aplicar o OPNsense na prática."]</p></div>
+        </div>
+        <div class="faq-item fade-up">
+          <button class="faq-question">O conteúdo é atualizado?<span class="plus">+</span></button>
+          <div class="faq-answer"><p class="editable">[Diga se você pretende atualizar o material — é um diferencial forte em produtos técnicos.]</p></div>
+        </div>
+        <div class="faq-item fade-up">
+          <button class="faq-question">Como funciona a garantia?<span class="plus">+</span></button>
+          <div class="faq-answer"><p>Você tem 7 dias corridos após a compra pra solicitar reembolso, sem necessidade de justificativa.</p></div>
+        </div>
+        <div class="faq-item fade-up">
+          <button class="faq-question">Tem suporte caso eu tenha dúvidas?<span class="plus">+</span></button>
+          <div class="faq-answer"><p class="editable">[Defina se você vai oferecer algum canal de suporte e deixe explícito aqui.]</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL (banner cheio, estilo do print de referência) -->
+  <section class="final-cta">
+    <div class="final-cta-inner">
+      <div class="container">
+        <div class="eyebrow fade-up" style="justify-content:center;">Pronto?</div>
+        <h2 class="fade-up">Pare de testar por tentativa e erro. Implante o OPNsense com confiança.</h2>
+        <a href="#contato" class="btn btn-light fade-up">Quero o guia agora</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Guia do Ninja — OPNsense · Todos os direitos reservados
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
